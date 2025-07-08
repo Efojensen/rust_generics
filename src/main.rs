@@ -1,13 +1,30 @@
-struct Point<T, U> {
-    x: T,
-    y: U
+struct Val <T>{
+    val: T,
+}
+
+impl<T> Val<T> {
+    fn value(&self) -> &T {
+        &self.val
+    }
 }
 
 fn main() {
-    let p = Point{ x: 5, y: "hello"};
+    let x = Val{ val: 3.0 };
+    let y = Val{ val: "hello".to_string()};
 
-    println!("Success!")
+    println!("{}, {}", x.value(), y.value());
 }
+
+// struct Point<T, U> {
+//     x: T,
+//     y: U
+// }
+
+// fn main() {
+//     let p = Point{ x: 5, y: "hello"};
+
+//     println!("Success!")
+// }
 
 // struct Point<T> {
 //     x: T,
