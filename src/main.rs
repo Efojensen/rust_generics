@@ -1,11 +1,23 @@
+struct Point<T> {
+    x: T,
+    y: T,
+}
+
 fn main() {
-    assert_eq!(5, sum(2i8, 3i8));
-    assert_eq!(50, sum(30, 20));
-    assert_eq!(2.46, sum(1.23, 1.23));
+    let integer = Point { x: 5, y: 10};
+    let float = Point {x: 1.0, y: 4.0};
 
-    println!("Success");
+    println!("Success!")
 }
 
-fn sum<T: std::ops::Add<Output = T>>(prime: T, secondth: T) -> T{
-    prime + secondth
-}
+// fn main() {
+//     assert_eq!(5, sum(2i8, 3i8));
+//     assert_eq!(50, sum(30, 20));
+//     assert_eq!(2.46, sum(1.23, 1.23));
+
+//     println!("Success");
+// }
+
+// fn sum<T: std::ops::Add<Output = T>>(prime: T, secondth: T) -> T{
+//     prime + secondth
+// }
