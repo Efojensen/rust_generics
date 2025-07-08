@@ -1,14 +1,25 @@
-struct Point<T> {
+struct Point<T, U> {
     x: T,
-    y: T,
+    y: U
 }
 
 fn main() {
-    let integer = Point { x: 5, y: 10};
-    let float = Point {x: 1.0, y: 4.0};
+    let p = Point{ x: 5, y: "hello"};
 
     println!("Success!")
 }
+
+// struct Point<T> {
+//     x: T,
+//     y: T,
+// }
+
+// fn main() {
+//     let integer = Point { x: 5, y: 10};
+//     let float = Point {x: 1.0, y: 4.0};
+
+//     println!("Success!")
+// }
 
 // fn main() {
 //     assert_eq!(5, sum(2i8, 3i8));
