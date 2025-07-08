@@ -1,19 +1,41 @@
-struct Val <T>{
-    val: T,
+struct Point<T, V> {
+    x: T,
+    y: V,
 }
 
-impl<T> Val<T> {
-    fn value(&self) -> &T {
-        &self.val
+impl<T, V> Point<T, V> {
+    fn mixup<X, Y>(self, point: Point<X, Y>) -> Point<T, Y> {
+        Point {x: self.x, y: point.y}
     }
 }
 
 fn main() {
-    let x = Val{ val: 3.0 };
-    let y = Val{ val: "hello".to_string()};
+    let p1 = Point { x: 5, y: 10 };
+    let p2 = Point { x: "Hello", y: 'F' };
 
-    println!("{}, {}", x.value(), y.value());
+    let p3 = p1.mixup(p2);
+
+    assert_eq!(p3.x, 5);
+    assert_eq!(p3.y, 'F');
+
+    println!("Success!")
 }
+// struct Val <T>{
+//     val: T,
+// }
+
+// impl<T> Val<T> {
+//     fn value(&self) -> &T {
+//         &self.val
+//     }
+// }
+
+// fn main() {
+//     let x = Val{ val: 3.0 };
+//     let y = Val{ val: "hello".to_string()};
+
+//     println!("{}, {}", x.value(), y.value());
+// }
 
 // struct Point<T, U> {
 //     x: T,
